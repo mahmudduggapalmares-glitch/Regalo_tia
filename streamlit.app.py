@@ -2,122 +2,121 @@ import streamlit as st
 import time
 
 # Configuración de la página
-st.set_page_config(page_title="Regalo para Tía Yasmin", page_icon="🎂")
+st.set_page_config(page_title="Regalo para Tía Yasmin", page_icon="🎈")
 
-# Estilos personalizados para que se vea más bonito
+# Estilos personalizados
 st.markdown("""
     <style>
     .main {
-        background-color: #fdf2f2;
+        background-color: #fff9f9;
     }
     .stButton>button {
         width: 100%;
-        border-radius: 20px;
-        height: 3em;
-        background-color: #ff4b4b;
+        border-radius: 25px;
+        background-color: #ff6b6b;
         color: white;
+        font-weight: bold;
     }
-    .poem-box {
+    .card {
         background-color: #ffffff;
-        padding: 20px;
+        padding: 25px;
         border-radius: 15px;
-        border-left: 5px solid #ff4b4b;
-        font-style: italic;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        border-left: 8px solid #ff6b6b;
+        margin-bottom: 20px;
+    }
+    .heart {
+        color: #ff4b4b;
+        font-size: 24px;
     }
     </style>
     """, unsafe_allow_html=True)
 
-# Título Principal
-st.title("🎁 Una sorpresa para Tía Yasmin")
-
 # --- MÚSICA DE FONDO ---
-st.write("🎵 *Dale play para acompañar la lectura:*")
-try:
-    audio_file = open('piano.mp3', 'rb')
-    audio_bytes = audio_file.read()
-    st.audio(audio_bytes, format='audio/mp3')
-except FileNotFoundError:
-    st.info("Nota: Sube un archivo llamado 'piano.mp3' a GitHub para escuchar la música.")
+# Usamos el video que proporcionaste como música instrumental inspiradora
+st.video("https://youtu.be/SjX_2Ltx_IU")
+st.caption("🎶 Dale Play al video de arriba para disfrutar de la música de fondo mientras juegas.")
 
-# --- INICIO DEL JUEGO ---
+# --- LÓGICA DEL JUEGO ---
 if 'paso' not in st.session_state:
     st.session_state.paso = 0
 
-def siguiente_paso():
+def avanzar():
     st.session_state.paso += 1
 
-# Lógica del Juego/Página
+# Título de la App
+st.title("🎂 ¡Sorpresa Especial!")
+
 if st.session_state.paso == 0:
-    st.header("¡Hola, Tía!")
+    st.header("¡Hola, Tía Yasmin! ❤️")
     st.write("""
-    Sé que mi regalo llega un poquito tarde... lamento mucho la demora, 
-    pero al fin pude terminarlo y quería que fuera algo especial hecho por mí.
+    Sé que tu cumpleaños ya pasó, pero no quería dejar pasar más tiempo sin entregarte tu regalo. 
+    Lamento mucho la demora, ¡pero al fin está listo!
     
-    Para ver tu regalo, primero debes superar unos pequeños acertijos. ¿Lista?
+    Para ver lo que he preparado, primero debes demostrar qué tan buena eres con los acertijos.
     """)
-    if st.button("¡Empezar el desafío!"):
-        siguiente_paso()
+    if st.button("¡Aceptar el desafío!"):
+        avanzar()
 
 elif st.session_state.paso == 1:
-    st.subheader("🧩 Acertijo 1")
-    st.write("Vuelo sin alas, lloro sin ojos. ¿Qué soy?")
-    respuesta = st.text_input("Tu respuesta (una palabra):").lower().strip()
-    if st.button("Verificar"):
-        if "nube" in respuesta:
-            st.success("¡Correcto!")
+    st.subheader("🧩 Nivel 1: El Acertijo")
+    st.write("**" "¿Qué tiene manos pero no puede aplaudir?" "**")
+    respuesta1 = st.text_input("Escribe tu respuesta aquí:").lower().strip()
+    
+    if st.button("Verificar Respuesta"):
+        if "reloj" in respuesta1:
+            st.success("¡Excelente, Tía! ¡Adivinaste!")
             time.sleep(1)
-            siguiente_paso()
+            avanzar()
         else:
-            st.error("Inténtalo de nuevo, tía. ¡Tú puedes!")
+            st.error("¡Casi! Inténtalo de nuevo.")
 
 elif st.session_state.paso == 2:
-    st.subheader("🧩 Acertijo 2")
-    st.write("Tiene dientes y no muerde, desenreda lo que pierde. ¿Qué es?")
-    respuesta = st.text_input("Tu respuesta:").lower().strip()
-    if st.button("Verificar"):
-        if "peine" in respuesta:
-            st.success("¡Exacto! Casi llegamos...")
+    st.subheader("🧩 Nivel 2: Uno más difícil...")
+    st.write("**" "¿Qué sube pero nunca baja?" "**")
+    respuesta2 = st.text_input("Pista: Todos la tenemos cada año...").lower().strip()
+    
+    if st.button("Confirmar"):
+        if "edad" in respuesta2:
+            st.balloons()
+            st.success("¡Exacto! Ahora sí, llegaste a tu regalo.")
             time.sleep(1)
-            siguiente_paso()
+            avanzar()
         else:
-            st.error("¡Cerca! Pero no es esa.")
+            st.error("¡Piénsalo bien! Es algo que cambia cada cumpleaños.")
 
 elif st.session_state.paso == 3:
-    st.balloons()
-    st.header("🎂 ¡Feliz Cumpleaños Atrasado! 🎂")
+    st.header("🎁 ¡Felicidades, Tía Yasmin! 🎁")
+    st.subheader("Feliz Cumpleaños (con un poquito de retraso)")
     
+    # Carta con Poema
     st.markdown("""
-    <div class="poem-box">
-    <b>Querida Tía Yasmin:</b><br><br>
-    Perdón por la tardanza, el tiempo se me escapó,<br>
-    pero este detalle con mucho cariño se preparó.<br>
-    Eres una mujer increíble, llena de luz y bondad,<br>
-    mereces todo lo bueno por toda la eternidad.<br><br>
-    Gracias por tu paciencia y por ser como eres,<br>
-    en mi lista de personas favoritas, ¡tú siempre tienes los mejores niveles!
+    <div class="card">
+        <h3>📜 Una carta para ti</h3>
+        <p><i>
+        Entre flores y sonrisas, el tiempo se nos pasó,<br>
+        pero el cariño que te tengo, nunca se retrasó.<br>
+        Tía Yasmin querida, luz de nuestra familia,<br>
+        que la vida te regale siempre una maravilla.
+        </i></p>
+        <p>Lamento que el regalo tardara en llegar, pero quería que fuera algo único que pudieras guardar. 
+        Gracias por ser una persona tan especial en mi vida.</p>
     </div>
     """, unsafe_allow_html=True)
-    
-    st.write("---")
-    
+
+    # Sección de Halagos
+    st.subheader("✨ Razones por las que eres la mejor:")
     col1, col2 = st.columns(2)
     with col1:
-        st.subheader("📜 Una Carta para ti")
-        st.write("""
-        Tía, quería decirte que te admiro mucho. Tu alegría y tu forma de ser 
-        hacen que la familia sea mejor. Lamento que el regalo haya tardado, 
-        pero quería aprender a programar esto solo para ti.
-        """)
-        
+        st.write("🌟 **Tu alegría constante.**")
+        st.write("💖 **Tu gran corazón.**")
     with col2:
-        st.subheader("✨ Tus Halagos")
-        st.write("✅ La más detallista")
-        st.write("✅ Corazón de oro")
-        st.write("✅ Siempre elegante")
-        st.write("✅ ¡La mejor tía del mundo!")
+        st.write("🎨 **Tu creatividad única.**")
+        st.write("👩‍🍳 **¡Tus mejores consejos!**")
 
-    st.markdown("### ❤️ **¡TE QUIERO MUCHO!**")
+    st.write("---")
+    st.markdown("### ❤️ **¡TE QUIERO MUCHÍSIMO!**")
     
-    if st.button("Reiniciar"):
+    if st.button("Volver al inicio"):
         st.session_state.paso = 0
 
